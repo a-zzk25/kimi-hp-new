@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="君はどこかで笑っていて♥ＨＰ。大切な場所や想いを紹介する公式ホームページです。">
+  <title>君はどこかで笑っていて♥ＨＰ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #26372f;
+      --green-light: #35483d;
+      --gold: #c6a76b;
+      --ivory: #f7f1e7;
+      --paper: #fffdf8;
+      --wine: #632d3b;
+      --brown: #493c31;
+      --muted: #897b69;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--ivory);
+      color: var(--brown);
+      font-family: "Noto Serif JP", serif;
+      line-height: 1.9;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .top-line {
+      height: 5px;
+      background: var(--gold);
+    }
+
+    header {
+      background: var(--green);
+      color: var(--ivory);
+      border-bottom: 1px solid rgba(198,167,107,.6);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: auto;
+      padding: 25px 30px 20px;
+      text-align: center;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 15px;
+      letter-spacing: .32em;
+      color: var(--gold);
+    }
+
+    .site-name {
+      margin-top: 8px;
+      font-size: clamp(20px, 4vw, 30px);
+      font-weight: 500;
+      letter-spacing: .08em;
+    }
+
+    .site-subtitle {
+      margin-top: 5px;
+      font-family: "Cormorant Garamond", serif;
+      color: #d9c9a8;
+      letter-spacing: .2em;
+      font-size: 13px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 30px;
+      padding: 16px 15px;
+      border-top: 1px solid rgba(198,167,107,.25);
+      font-family: "Cormorant Garamond", serif;
+      letter-spacing: .12em;
+      font-size: 15px;
+    }
+
+    nav a {
+      color: var(--ivory);
+      transition: color .2s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 510px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 75px 22px;
+      text-align: center;
+      color: var(--ivory);
+      background:
+        radial-gradient(ellipse at center, rgba(92,111,91,.45), transparent 65%),
+        linear-gradient(135deg, #17271f, #35483d 55%, #1c2b23);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "✦";
+      position: absolute;
+      color: rgba(198,167,107,.45);
+      font-size: 100px;
+    }
+
+    .hero::before {
+      top: 35px;
+      left: 7%;
+    }
+
+    .hero::after {
+      bottom: 30px;
+      right: 8%;
+    }
+
+    .hero-frame {
+      position: relative;
+      z-index: 1;
+      width: min(760px, 100%);
+      padding: 55px 28px;
+      border: 1px solid var(--gold);
+      outline: 1px solid rgba(198,167,107,.35);
+      outline-offset: 9px;
+    }
+
+    .hero-small {
+      font-family: "Cormorant Garamond", serif;
+      color: var(--gold);
+      font-size: 17px;
+      letter-spacing: .35em;
+    }
+
+    .hero h1 {
+      margin: 22px 0;
+      font-size: clamp(25px, 5vw, 43px);
+      font-weight: 500;
+      line-height: 1.7;
+      letter-spacing: .08em;
+    }
+
+    .hero p {
+      color: #e2d9c9;
+      font-size: 14px;
+      line-height: 2.2;
+    }
+
+    .ornament {
+      color: var(--gold);
+      font-size: 21px;
+      letter-spacing: .5em;
+      margin: 15px 0;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 11px 32px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      letter-spacing: .15em;
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    .hero-button:hover {
+      background: var(--gold);
+      color: var(--green);
+    }
+
+    main {
+      max-width: 1050px;
+      margin: auto;
+      padding: 65px 24px 85px;
+    }
+
+    .section {
+      margin-bottom: 75px;
+      scroll-margin-top: 25px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-heading span {
+      display: block;
+      color: var(--gold);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 16px;
+      letter-spacing: .3em;
+    }
+
+    .section-heading h2 {
+      color: var(--green);
+      font-size: 25px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      margin-top: 4px;
+    }
+
+    .section-heading::after {
+      content: "✦ ───── ✦";
+      display: block;
+      color: var(--gold);
+      margin-top: 12px;
+      letter-spacing: .2em;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid #dfd1b8;
+      padding: 35px;
+      box-shadow: 0 8px 25px rgba(54,43,30,.045);
+    }
+
+    .intro {
+      text-align: center;
+      line-height: 2.5;
+      font-size: 14px;
+    }
+
+    .intro strong {
+      color: var(--wine);
+      font-weight: 600;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      padding: 27px;
+      background: var(--paper);
+      border: 1px solid #dfd1b8;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(54,43,30,.08);
+    }
+
+    .card-number {
+      color: var(--gold);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 15px;
+      letter-spacing: .2em;
+    }
+
+    .card h3 {
+      color: var(--green);
+      font-size: 18px;
+      font-weight: 500;
+      margin: 8px 0;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .guide-list {
+      list-style: none;
+    }
+
+    .guide-list li {
+      padding: 13px 5px;
+      border-bottom: 1px solid #e9dfd0;
+      font-size: 14px;
+    }
+
+    .guide-list li::before {
+      content: "✦";
+      color: var(--gold);
+      margin-right: 12px;
+    }
+
+    .notice {
+      border-left: 3px solid var(--wine);
+      background: #f7f0ed;
+      padding: 22px 25px;
+      font-size: 14px;
+      line-height: 2.2;
+    }
+
+    .contact-panel {
+      text-align: center;
+    }
+
+    .contact-panel p {
+      font-size: 14px;
+      line-height: 2.3;
+    }
+
+    .contact-label {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 8px 24px;
+      border: 1px solid var(--gold);
+      color: var(--wine);
+      font-size: 13px;
+      letter-spacing: .1em;
+    }
+
+    footer {
+      background: var(--green);
+      color: var(--ivory);
+      text-align: center;
+      padding: 35px 20px;
+      border-top: 3px solid var(--gold);
+    }
+
+    footer .footer-name {
+      font-family: "Cormorant Garamond", serif;
+      color: var(--gold);
+      font-size: 19px;
+      letter-spacing: .2em;
+    }
+
+    footer p {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #d5cbbb;
+    }
+
+    @media (max-width: 650px) {
+      .header-inner {
+        padding: 22px 15px;
+      }
+
+      nav {
+        gap: 10px 18px;
+        font-size: 13px;
+      }
+
+      .hero {
+        min-height: 440px;
+      }
+
+      .hero-frame {
+        padding: 38px 18px;
+      }
+
+      main {
+        padding: 50px 16px 65px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 25px 20px;
+      }
+
+      .section {
+        margin-bottom: 58px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-line"></div>
+
+  <header id="home">
+    <div class="header-inner">
+      <div class="brand">WELCOME TO OUR HOME</div>
+      <div class="site-name">君はどこかで笑っていて♥ＨＰ</div>
+      <div class="site-subtitle">A LITTLE PLACE OF MEMORIES</div>
+    </div>
+
+    <nav aria-label="メインメニュー">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contents">CONTENTS</a>
+      <a href="#guide">GUIDE</a>
+      <a href="#rules">RULES</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-frame">
+      <div class="hero-small">WELCOME</div>
+      <div class="ornament">✦ ❦ ✦</div>
+      <h1>君はどこかで<br>笑っていて。</h1>
+      <p>
+        ここを訪れてくださり、ありがとうございます。<br>
+        どうぞ、ゆっくりとご覧ください。
+      </p>
+      <a class="hero-button" href="#about">ENTER THE HOUSE</a>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" id="about">
+      <div class="section-heading">
+        <span>ABOUT</span>
+        <h2>この場所について</h2>
+      </div>
+      <div class="panel intro">
+        <p>
+          <strong>「君はどこかで笑っていて♥ＨＰ」</strong>へようこそ。<br>
+          このホームページは、サイトのことや大切なコンテンツを<br>
+          ご紹介するための公式案内ページです。
+        </p>
+        <p>
+          訪れてくださった方に、少しでも楽しんでいただけるよう、<br>
+          心を込めてご案内いたします。
+        </p>
+        <div class="ornament">❦</div>
+      </div>
+    </section>
+
+    <section class="section" id="contents">
+      <div class="section-heading">
+        <span>CONTENTS</span>
+        <h2>ご案内</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-number">01 / ABOUT</div>
+          <h3>サイトについて</h3>
+          <p>この場所の紹介や、込められた想いをご案内します。</p>
+        </article>
+        <article class="card">
+          <div class="card-number">02 / CONTENTS</div>
+          <h3>コンテンツ</h3>
+          <p>このサイトで紹介している内容をご案内します。</p>
+        </article>
+        <article class="card">
+          <div class="card-number">03 / GUIDE</div>
+          <h3>ご利用案内</h3>
+          <p>ページの見方や、ご利用にあたっての案内です。</p>
+        </article>
+        <article class="card">
+          <div class="card-number">04 / RULES</div>
+          <h3>利用上のお願い</h3>
+          <p>皆さまに気持ちよくご覧いただくためのお約束です。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="guide">
+      <div class="section-heading">
+        <span>GUIDE</span>
+        <h2>ご利用案内</h2>
+      </div>
+      <div class="panel">
+        <ul class="guide-list">
+          <li>上部のメニューから各ページの内容へ移動できます。</li>
+          <li>スマートフォン・パソコンのどちらからでも閲覧できます。</li>
+          <li>掲載内容は必要に応じて更新される場合があります。</li>
+          <li>ページ内の案内をお読みのうえ、ご利用ください。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="section-heading">
+        <span>RULES</span>
+        <h2>利用上のお願い</h2>
+      </div>
+      <div class="notice">
+        当サイトの文章・画像・デザインなどの無断転載や無断使用は
+        ご遠慮ください。<br>
+        また、掲載内容を尊重し、節度をもって閲覧していただきますよう
+        お願いいたします。<br>
+        皆さまに安心してご覧いただける場所づくりにご協力ください。
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-heading">
+        <span>CONTACT</span>
+        <h2>お問い合わせ</h2>
+      </div>
+      <div class="panel contact-panel">
+        <p>
+          お問い合わせについての案内は、<br>
+          準備が整い次第こちらに掲載いたします。
+        </p>
+        <span class="contact-label">CONTACT INFORMATION</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-name">君はどこかで笑っていて♥ＨＰ</div>
+    <p>© 2026 君はどこかで笑っていて♥ＨＰ. All Rights Reserved.</p>
+    <p>Thank you for visiting our little home.</p>
+  </footer>
+</body>
+</html>
